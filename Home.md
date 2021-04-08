@@ -16,8 +16,11 @@ problem loaded.
 
 ![molaqt](https://github.com/paulemms/LCA/blob/master/molaqt/resources/Mola.png?raw=true)
 
+This particular example is a unit, task and scheduling problem in chemical engineering and 
+can be represented as a Mixed Integer Linear Programming (MILP) problem.
+
 The optimisation problem is solved using Python and
-[pyomo](http://www.pyomo.org/) in a Python packaged called `mola`. 
+[pyomo](http://www.pyomo.org/) in an underlying Python packaged called `mola`. 
 The Python package is named after the ocean sunfish shown below.
 
 ![Mola mola](https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sunfish2.jpg/735px-Sunfish2.jpg)
