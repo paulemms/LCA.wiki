@@ -8,7 +8,13 @@ in order to deliver a particular product or service.
 
 This project focuses on how we can minimise the environmental impact and cost
 of generating a product or service using an openLCA (http://www.openlca.org) database of component
-processes and flows. 
+processes and flows.
+
+A QT Python application called `molaqt` allows a user to configure and optimise a collection of sample
+optimisation problems. The main display of the application is shown below with a state task network optimisation
+problem loaded.
+
+![molaqt](https://github.com/paulemms/LCA/blob/master/molaqt/resources/Mola.png?raw=true)
 
 The optimisation problem is solved using Python and
 [pyomo](http://www.pyomo.org/) in a Python packaged called `mola`. 
