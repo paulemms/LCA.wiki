@@ -10,7 +10,7 @@ This project focuses on how we can minimise the environmental impact and cost
 of generating a product or service using an openLCA (http://www.openlca.org) database of component
 processes and flows.
 
-The software allows you to build a variety of optimisation models with data. It dynamically generates a graphical
+The project software allows you to build a variety of optimisation models with data. It dynamically generates a graphical
 user interface to configure, build and execute each model so that an end user can solve many types of task and scheduling
 problems without the need to do any programming.
 
@@ -27,8 +27,8 @@ provides methods to populate the mathematical model using data in a `pyomo` Data
 `Mola` also contains a set of functions that build SQL queries to interrogate openLCA databases. This makes it easier
 to use openLCA data with `pyomo` to solve optimisation problems in a Jupyter notebook.
 
-An example Jupyter notebook containing an optimisation problem is shown below. 
-The notebook solves the problem of minimising the cost of delivering beer
+An example Jupyter notebook containing an optimisation problem is shown below. It does not use a database: all
+the data must be supplied by the user. The notebook solves the problem of minimising the cost of delivering beer
 from a number of breweries in the Netherlands to customers by lorry subject to resource and demand constraints. 
 This example is taken from a tutorial for [AIMMS](https://download.aimms.com/aimms/download/references/AIMMS_tutorial_beginner.pdf),
 which is a commercial software package for solving optimisation problems in engineering.
@@ -53,13 +53,13 @@ started the field of process system engineering (PSE).
 
 The optimisation problem can be represented as
 a Mixed Integer Linear Programming (MILP) problem in `pyomo`. `Molaqt` dynamically builds a user interface from a 
-`KondiliSpecification` class that contains an abstract pyomo model of a state task network. The model developer needs
+`KondiliSpecification` class that contains an abstract `pyomo` model of a state task network. The model developer needs
 to build this class and typically this is done in a Jupyter notebook.
 
-Using the user interface an end user can build new state task networks for other reactions and solve the
+Using the user interface, an end user can build new state task networks for other reactions and solve the
 resulting optimisation problem without the need to do any programming.
 
-## Data driven models
+## Life-cycles models
 
 To build a life-cycle model we need to breakdown industrial processes into their emissions or elementary flows. An
 openLCA database provides this decomposition.
