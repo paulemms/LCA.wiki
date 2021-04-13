@@ -42,7 +42,7 @@ process of building a concrete model in `pyomo` and how this is transformed into
 
 ## Molaqt
 
-A QT Python application called `molaqt` allows a user to configure and optimise a collection of sample
+A QT Python application called `molaqt` allows a user to configure and solve a collection of sample
 optimisation problems in a graphical user interface. The main display of the application is shown below with a
 state task network optimisation problem loaded.
 
@@ -59,16 +59,18 @@ to build this class and typically this is done in a Jupyter notebook.
 Using the user interface, an end user can build new state task networks for other reactions and solve the
 resulting optimisation problem without the need to do any programming.
 
-## Life-cycles models
+## Life-cycle models
 
-To build a life-cycle model we need to breakdown industrial processes into their emissions or elementary flows. An
+To build a life-cycle model, we need to break down industrial processes into their emissions or elementary flows. An
 openLCA database provides this decomposition.
 
-The example Jupyter notebook for minimising the environmental impact of growing and transporting oranges 
-using a general Specification class given in the right-hand box of this wiki.
-It is leads to a more complex abstract model since it deals with the breakdown of a network into elementary flows.
-However, using the same process of generating an abstract `pyomo` model that is embedded in a `Specification` class,
-we can generate a user interface that allows a user to configure and execute the model. 
+An example Jupyter notebook for minimising the environmental impact of growing and transporting oranges 
+is given in the right-hand box of this wiki. It uses the `GeneralSpecification` class which is described in a
+Jupyter notebook.
+
+The abstract model is more complex than the previous examples since it deals with the breakdown of a network into elementary flows.
+However, using the same process of generating an abstract `pyomo` model and embedding it in a `Specification` class,
+we can generate a user interface that allows a user to configure and execute the model without writing code. 
 
 ## About
 
