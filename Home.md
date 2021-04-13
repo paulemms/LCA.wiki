@@ -3,7 +3,7 @@
 ## Introduction
 
 Life-cycle assessment models consist of a network of processes and flows that describe the full life-cycle of 
-a industrial process. Often one can choose how the network is constructed
+an industrial process. Often one can choose how the network is constructed
 in order to deliver a particular product or service. 
 
 This project focuses on how we can minimise the environmental impact and cost
