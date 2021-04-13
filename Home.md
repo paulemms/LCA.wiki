@@ -10,18 +10,69 @@ This project focuses on how we can minimise the environmental impact and cost
 of generating a product or service using an openLCA (http://www.openlca.org) database of component
 processes and flows.
 
+The software allows you to build a variety of optimisation models with data. It dynamically generates a graphical
+user interface to configure, build and execute each model so that an end user can solve many types of task and scheduling
+problems without the need to do any programming.
+
+## Mola
+
+The optimisation problems are solved using Python and [pyomo](http://www.pyomo.org/) in a Python package
+called `mola`. 
+
+`Mola` is a low level package that provides functionality to build a `pyomo` abstract model in a Python class called
+a `Specification`. The `Specification` class is used to automatically build a user interface for
+the optimisation problem. It distinguishes between data provided by a user from data supplied by a database. It
+provides methods to populate the mathematical model using data in a `pyomo` DataPortal.
+
+`Mola` also contains a set of functions that build SQL queries to interrogate openLCA databases. This makes it easier
+to use openLCA data with `pyomo` to solve optimisation problems in a Jupyter notebook.
+
+An example Jupyter notebook containing an optimisation problem is shown below. 
+The notebook solves the problem of minimising the cost of delivering beer
+from a number of breweries in the Netherlands to customers by lorry subject to resource and demand constraints. 
+This example is taken from a tutorial for [AIMMS](https://download.aimms.com/aimms/download/references/AIMMS_tutorial_beginner.pdf),
+which is a commercial software package for solving optimisation problems in engineering.
+
+![molaqt](https://github.com/paulemms/LCA/blob/master/molaqt/resources/AIMMS_Jupyter.png?raw=true)
+
+The full Jupyter notebook is available 
+[here](https://github.com/paulemms/LCA/blob/master/notebooks/AIMMS_Tutorial_Example.ipynb). It describes the
+process of building a concrete model in `pyomo` and how this is transformed into an abstract model in the
+ `AIMMSSpecification` class for `mola`.
+
+## Molaqt
+
 A QT Python application called `molaqt` allows a user to configure and optimise a collection of sample
-optimisation problems. The main display of the application is shown below with a state task network optimisation
-problem loaded.
+optimisation problems in a graphical user interface. The main display of the application is shown below with a
+state task network optimisation problem loaded.
 
 ![molaqt](https://github.com/paulemms/LCA/blob/master/molaqt/resources/Mola.png?raw=true)
 
-This particular example is a unit, task and scheduling problem in chemical engineering and 
-can be represented as a Mixed Integer Linear Programming (MILP) problem.
+This particular example is a unit, task and scheduling problem in chemical engineering. It is a classical problem that
+started the field of process system engineering (PSE). 
 
-The optimisation problem is solved using Python and
-[pyomo](http://www.pyomo.org/) in an underlying Python packaged called `mola`. 
-The Python package is named after the ocean sunfish shown below.
+The optimisation problem can be represented as
+a Mixed Integer Linear Programming (MILP) problem in `pyomo`. `Molaqt` dynamically builds a user interface from a 
+`KondiliSpecification` class that contains an abstract pyomo model of a state task network. The model developer needs
+to build this class and typically this is done in a Jupyter notebook.
+
+Using the user interface an end user can build new state task networks for other reactions and solve the
+resulting optimisation problem without the need to do any programming.
+
+## Data driven models
+
+To build a life-cycle model we need to breakdown industrial processes into their emissions or elementary flows. An
+openLCA database provides this decomposition.
+
+The example Jupyter notebook for minimising the environmental impact of growing and transporting oranges 
+using a general Specification class given in the right-hand box of this wiki.
+It is leads to a more complex abstract model since it deals with the breakdown of a network into elementary flows.
+However, using the same process of generating an abstract `pyomo` model that is embedded in a `Specification` class,
+we can generate a user interface that allows a user to configure and execute the model. 
+
+## About
+
+The two Python packages `mola` and `molaqt` are named after the ocean sunfish shown below.
 
 ![Mola mola](https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sunfish2.jpg/735px-Sunfish2.jpg)
 
