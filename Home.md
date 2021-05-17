@@ -54,7 +54,7 @@ started the field of process system engineering (PSE).
 The optimisation problem can be represented as
 a Mixed Integer Linear Programming (MILP) problem in `pyomo`. `Molaqt` dynamically builds a user interface from a 
 `KondiliSpecification` class that contains an abstract `pyomo` model of a state task network. The model developer needs
-to build this class and typically this is done in a Jupyter notebook.
+to build this class and typically this is done in a Jupyter notebook using a concrete `pyomo` model.
 
 Using the user interface in `molaqt`, an end user can build new state task networks for other reactions and solve the
 resulting optimisation problems without the need to do any programming. Thus, the two packages provide a separation
@@ -63,11 +63,13 @@ between model building (`mola`) and model configuration and execution (`molaqt`)
 ## Life-cycle models
 
 To build a life-cycle model, we need to break down industrial processes into their emissions or elementary flows. An
-openLCA database provides this decomposition. There is too much data for a user to enter manually.
+openLCA database provides this decomposition. There is too much data for a user to enter the break down manually on 
+a complex network of processes and flows.
 
 An example Jupyter notebook for minimising the environmental impact of growing and transporting oranges 
-is given in the right-hand box of this wiki. It uses the `GeneralSpecification` class which is described in the
-Jupyter notebook in the right-hand box.
+is given in the [Orange Juice Toy Problem](https://github.com/paulemms/LCA/blob/master/notebooks/Toy_Problem_C1_Orange_Juice.ipynb).
+It uses the `GeneralSpecification` class which is described in the
+Jupyter notebook called [LCA Specification](https://github.com/paulemms/LCA/blob/master/notebooks/General_Specification_v5.ipynb).
 
 The abstract model is more complex than the previous examples since it deals with the breakdown of a network into elementary flows.
 However, using the same process of generating an abstract `pyomo` model and embedding it in a `Specification` class,
