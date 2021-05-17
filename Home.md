@@ -27,11 +27,11 @@ provides methods to populate the mathematical model using data in a `pyomo` Data
 `Mola` also contains a set of functions that build SQL queries to interrogate openLCA databases. This makes it easier
 to use openLCA data with `pyomo` to solve optimisation problems in a Jupyter notebook.
 
-An example Jupyter notebook containing an optimisation problem is shown below. It does not use a database: all
-the data must be supplied by the user. The notebook solves the problem of minimising the cost of delivering beer
+An example Jupyter notebook containing an optimisation problem is shown below. The notebook solves the problem of minimising the cost of delivering beer
 from a number of breweries in the Netherlands to customers by lorry subject to resource and demand constraints. 
 This example is taken from a tutorial for [AIMMS](https://download.aimms.com/aimms/download/references/AIMMS_tutorial_beginner.pdf),
-which is a commercial software package for solving optimisation problems in engineering.
+which is a commercial software package for solving optimisation problems in engineering. For simplicity, this example
+is self-contained: all the data is supplied by the user so there is no need to connect to a database.
 
 ![molaqt](https://github.com/paulemms/LCA/blob/master/molaqt/resources/AIMMS_Jupyter.png?raw=true)
 
